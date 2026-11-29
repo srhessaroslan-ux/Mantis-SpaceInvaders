@@ -522,6 +522,18 @@ public class EnemyShipFormation implements Iterable<EnemyShip> {
 	}
 
 	/**
+	 * Moves every Lancer's charge on by the paused time, so a pause never
+	 * skips the red warning (SCRUM-28 review).
+	 *
+	 * @param pausedMilliseconds
+	 *            How long the game was paused.
+	 */
+	public final void resumeAfterPause(final long pausedMilliseconds) {
+		for (EnemyShip lancer : this.shooters)
+			lancer.delayCharge(pausedMilliseconds);
+	}
+
+	/**
 	 * Fires a lance from every Lancer whose warning glow just ended
 	 * (SCRUM-28): a short line of fast red bullets straight down.
 	 *

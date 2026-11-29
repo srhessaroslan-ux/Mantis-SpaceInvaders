@@ -175,6 +175,16 @@ public class EnemyShip extends Entity {
 		this.chargeCooldown.reset();
 		setColor(Color.RED);
 	}
+	/**
+	 * Keeps a charging Lancer's warning from running out during a pause.
+	 *
+	 * @param pausedMilliseconds
+	 *            How long the game was paused.
+	 */
+	public final void delayCharge(final long pausedMilliseconds) {
+		if (this.chargeCooldown != null)
+			this.chargeCooldown.delayBy(pausedMilliseconds);
+	}
 
 	/** True while the Lancer is glowing and about to fire. */
 	public final boolean isCharging() {

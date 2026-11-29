@@ -75,6 +75,14 @@ public final class EnemyTypeTest {
 		}
 		check(rejected, "more specials than bottom-row columns must be rejected");
 
+		// 6. A pause does not eat the Lancer's warning (review fix).
+		EnemyShip pausedLancer = new EnemyShip(0, 0, SpriteType.EnemyShipE1);
+		pausedLancer.startCharge();
+		pausedLancer.delayCharge(5000);
+		Thread.sleep(EnemyShip.LANCER_CHARGE_MILLIS + 100);
+		check(!pausedLancer.finishCharge(), "a paused charge must not fire early");
+		check(pausedLancer.isCharging(), "Lancer still glows after the pause");
+
 		System.out.println("EnemyTypeTest: " + checks + " checks passed");
 	}
 }

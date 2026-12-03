@@ -1266,7 +1266,7 @@ public class GameScreen extends Screen {
 				case 5: sound = Sound.BOSS_LEVEL5_DEATH; break;
 				case 10: sound = Sound.BOSS_LEVEL10_DEATH; break;
 				case 15: sound = Sound.BOSS_LEVEL15_DEATH; break;
-				case 20: sound = Sound.BOSS_LEVEL20_DEATH; break;
+				case 20: case 25: sound = Sound.BOSS_LEVEL20_DEATH; break;
 				default: return;
 			}
 		} else {
@@ -1274,7 +1274,7 @@ public class GameScreen extends Screen {
 				case 5: sound = Sound.BOSS_LEVEL5_HIT; break;
 				case 10: sound = Sound.BOSS_LEVEL10_HIT; break;
 				case 15: sound = Sound.BOSS_LEVEL15_HIT; break;
-				case 20: sound = Sound.BOSS_LEVEL20_HIT; break;
+				case 20: case 25: sound = Sound.BOSS_LEVEL20_HIT; break;
 				default: return;
 			}
 		}

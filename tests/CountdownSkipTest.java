@@ -2,7 +2,6 @@ import java.awt.event.KeyEvent;
 import java.lang.reflect.Field;
 import java.lang.reflect.Method;
 import java.util.Arrays;
-import java.util.Set;
 
 import engine.Cooldown;
 import engine.Core;
@@ -64,6 +63,9 @@ public final class CountdownSkipTest {
         SoundManager.getInstance().setMuted(true);
         engine.Frame frame = new engine.Frame(448, 520);
         Core.getDrawManager().setFrame(frame);
+        // Shooting goes through the Card System, so start a run as Core does.
+        Core.getCardSystem().initialize();
+        Core.getCardSystem().startRun(cardsystem.CardAPI.ShipProfile.empty("standard", "Standard"));
         keys = (boolean[]) field(InputManager.class, "keys").get(null);
         update = GameScreen.class.getDeclaredMethod("update");
         update.setAccessible(true);
@@ -79,9 +81,17 @@ public final class CountdownSkipTest {
             Ship ship = (Ship) get(screen, "ship");
             check(!((WarpIn) get(screen, "warpIn")).update(ship, true),
                     "the ship is visible once the countdown is skipped");
-            check(((Set<?>) get(screen, "bullets")).isEmpty(),
-                    "the skipping press doesn't also fire a shot");
             check(screen.getGameState().getScore() == 0, "skipping doesn't change the score");
+            // A tap lasts a few frames: the press that skipped must not shoot on any of them.
+            frames(screen, 5);
+            check(get(screen, "bulletsShot").equals(0),
+                    "holding the skipping press doesn't fire a shot");
+            keys[KeyEvent.VK_SPACE] = false;
+            frames(screen, 1);
+            keys[KeyEvent.VK_SPACE] = true;
+            frames(screen, 1);
+            check((Integer) get(screen, "bulletsShot") > 0,
+                    "after release, a new SPACE press fires as normal");
 
             // SPACE held from the previous screen (the last shot, or a menu) doesn't skip it.
             Arrays.fill(keys, false);

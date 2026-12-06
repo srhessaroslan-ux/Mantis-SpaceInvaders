@@ -79,11 +79,21 @@ SCRUM-112 warns about. As follow-up tickets:
 
 1. Split `GameScreen.update()` into one call per feature (cards, gear, items,
    bosses), each in its own class, so a new feature adds a line instead of
-   another branch inside `update()`.
+   another branch inside `update()`. (SCRUM-130)
 2. Split `GachaScreen.handleKeys` and `GearScreen.handleKeys` into one method
-   per screen mode.
+   per screen mode. (SCRUM-131)
 3. Add a review rule to CONTRIBUTING: a PR that pushes a method above CC 15
-   says why in the PR description.
+   says why in the PR description. Done in SCRUM-129.
+
+## Limits we use
+
+| Metric | Limit | Source |
+|---|---|---|
+| CC per method | 15 | McCabe recommends 10; NIST SP 500-235 allows up to 15 with a reason |
+| WMC per class | 50 | Close to the "very high" threshold (47) in Lanza & Marinescu, *Object-Oriented Metrics in Practice* |
+
+The baseline is the week-9 measurement from Lab 11 (`b7ffbb3`). We set these
+limits after that measurement, not at the start of the project.
 
 ## Files here
 

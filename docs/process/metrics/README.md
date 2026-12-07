@@ -90,7 +90,7 @@ SCRUM-112 warns about. As follow-up tickets:
 | Metric | Limit | Source |
 |---|---|---|
 | CC per method | 15 | McCabe recommends 10; NIST SP 500-235 allows up to 15 with a reason |
-| WMC per class | 50 | Close to the "very high" threshold (47) in Lanza & Marinescu, *Object-Oriented Metrics in Practice* |
+| WMC per class | 50 | Just above the "very high" Java threshold (around 47) in Lanza & Marinescu, *Object-Oriented Metrics in Practice* |
 
 The baseline is the week-9 measurement from Lab 11 (`b7ffbb3`). We set these
 limits after that measurement, not at the start of the project.

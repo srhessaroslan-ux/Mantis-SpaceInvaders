@@ -85,7 +85,7 @@ methods this PR adds or changes. See docs/process/metrics for how we measure.
 
 ## Shared files — extra care
 `engine/DrawManager.java`, `engine/Core.java`, `screen/GameScreen.java` are used by every team.
-Any change there must be mentioned in the PR description and reviewed by the team that owns the file (menu framework: Hello World).
+Any change there must be mentioned in the PR description and called out in the PR description (they are left out of CODEOWNERS on purpose).
 
 ## Definition of Done
 - Code compiles (CI green) and the game runs

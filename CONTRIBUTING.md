@@ -76,9 +76,16 @@ Approval must say **what you checked** in one line. "LGTM" alone is not a review
 
 The reviewer ticks each acceptance criterion in the PR after checking it in the running game. The author does not tick their own.
 
+### Complexity limit
+A new or changed method must stay at cyclomatic complexity (CC) 15 or below.
+If it goes above 15, split it before merging, or say why in the PR description.
+The reviewer checks this by running `python -m lizard -l java -C 15 -w src`
+(use `py` on Windows). It lists every method above CC 15; look only at the
+methods this PR adds or changes. See docs/process/metrics for how we measure.
+
 ## Shared files — extra care
 `engine/DrawManager.java`, `engine/Core.java`, `screen/GameScreen.java` are used by every team.
-Any change there must be mentioned in the PR description and reviewed by the team that owns the file (menu framework: Hello World).
+Any change there must be mentioned in the PR description (these files are left out of CODEOWNERS on purpose).
 
 ## Definition of Done
 - Code compiles (CI green) and the game runs
